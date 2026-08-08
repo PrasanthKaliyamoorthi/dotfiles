@@ -95,6 +95,27 @@ source $ZSH/oh-my-zsh.sh
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
 
+# Support colors in less
+export LESS="-R"
+export GROFF_NO_SGR=1
+export LESSOPEN="| /usr/share/source-highlight/src-hilite-lesspipe.sh %s"
+export LESS="-R"
+
+export LESS_TERMCAP_mb=$(tput bold; tput setaf 1)
+export LESS_TERMCAP_md=$(tput bold; tput setaf 1)
+export LESS_TERMCAP_me=$(tput sgr0)
+export LESS_TERMCAP_se=$(tput sgr0)
+export LESS_TERMCAP_so=$(tput bold; tput setaf 3; tput setab 4)
+export LESS_TERMCAP_ue=$(tput sgr0)
+export LESS_TERMCAP_us=$(tput smul; tput bold; tput setaf 2)
+export LESS_TERMCAP_mr=$(tput rev)
+export LESS_TERMCAP_mh=$(tput dim)
+export LESS_TERMCAP_ZN=$(tput ssubm)
+export LESS_TERMCAP_ZV=$(tput rsubm)
+export LESS_TERMCAP_ZO=$(tput ssupm)
+export LESS_TERMCAP_ZW=$(tput rsupm)
+
+
 # Set personal aliases, overriding those provided by Oh My Zsh libs,
 # plugins, and themes. Aliases can be placed here, though Oh My Zsh
 # users are encouraged to define aliases within a top-level file in
@@ -118,6 +139,7 @@ alias bat="batcat"
 alias cal="cal | cowsay -n | lolcat"
 alias hybrid-sleep="systemctl hybrid-sleep"
 alias zen="zen >/dev/null 2>&1 &disown"
+alias glow="glow -t"
 
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
@@ -239,6 +261,7 @@ export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
 # Added by Antigravity CLI installer
 export PATH="/home/piero/.local/bin:$PATH"
 
+source <(kubectl completion zsh)
 
 
 
@@ -248,4 +271,24 @@ export PATH="/home/piero/.local/bin:$PATH"
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
+
+
+# ── recall personal knowledge base ──────────────────────────────────────────────
+export RECALL_LIBRARY="/home/piero/Notes/Library"
+export RECALL_DB="$RECALL_LIBRARY/.recall.db"
+# Prepend venv bin to PATH — safer than 'source activate' in rc files.
+export PATH="/home/piero/Notes/Library/.venv/bin:$PATH"
+
+# Alias: 'remember' → recall (natural language)
+remember() { recall "$@"; }
+
+# recall-savecmd wrapper: capture last history entry and pass as LAST_CMD.
+# Falls back to prompting if fc is unavailable (fish, non-interactive).
+_recall_savecmd() {
+    local last
+    last=$(fc -ln -1 2>/dev/null | sed 's/^[[:space:]]*//')
+    LAST_CMD="$last" "/home/piero/Notes/Library/.venv/bin/recall-savecmd" "$@"
+}
+alias recall-savecmd='_recall_savecmd'
+# ────────────────────────────────────────────────────────────────────────────────
 

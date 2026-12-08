@@ -1,6 +1,6 @@
 #!/bin/bash
 
-OUTPUT="DisplayPort-0"
+OUTPUT="HDMI-A-0"
 STEP=0.05
 
 show() {

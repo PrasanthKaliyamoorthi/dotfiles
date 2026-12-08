@@ -230,3 +230,4 @@ bindsym $mod+r mode "resize"
 for_window [class=".*"] border pixel 0
 gaps inner 1px
 gaps outer 1px
+

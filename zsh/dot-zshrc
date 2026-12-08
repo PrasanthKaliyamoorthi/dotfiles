@@ -1,7 +1,7 @@
 
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
-export PATH="$PATH:/home/piero/.local/bin"
+export PATH="$PATH:/home/piero/.local/bin:/usr/local/go/bin"
 
 
 # Path to your Oh My Zsh installation.
@@ -68,6 +68,11 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Would you like to use another custom folder than $ZSH/custom?
 # ZSH_CUSTOM=/path/to/new-custom-folder
 
+
+# Prevent duplicate entries in history
+setopt HIST_IGNORE_ALL_DUPS  # Delete old recorded entry if new entry is a duplicate
+setopt HIST_SAVE_NO_DUPS      # Do not write duplicate entries to the history file
+setopt HIST_FIND_NO_DUPS      # Do not display a line previously found
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
@@ -139,7 +144,9 @@ alias bat="batcat"
 alias cal="cal | cowsay -n | lolcat"
 alias hybrid-sleep="systemctl hybrid-sleep"
 alias zen="zen >/dev/null 2>&1 &disown"
-alias glow="glow -t"
+alias glow="glow -p -w 150 "
+alias yt-mpv="mpv --no-video --script-opts=ytdl_hook-ytdl_path=/home/piero/Notes/Library/.venv/bin/yt-dlp --ytdl-raw-options='js-runtimes=node,extractor-args=\"youtube:player_client=android\"' "
+alias private_brave="TMPDIR=/var/tmp brave-browser --incognito &>/dev/null &disown "
 
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
@@ -292,3 +299,5 @@ _recall_savecmd() {
 alias recall-savecmd='_recall_savecmd'
 # ────────────────────────────────────────────────────────────────────────────────
 
+# gopass completion
+source ~/.config/gopass/completion.zsh
